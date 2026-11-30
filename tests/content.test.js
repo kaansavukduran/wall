@@ -12,6 +12,7 @@ import { atlasEntries } from '../atlas-lessons.js';
 import { bakuCopy, bakuStops } from '../baku-lessons.js';
 import { letterSources } from '../bar-kosiba-letter.js';
 import { reservoirSources } from '../reservoir.js';
+import { archSources } from '../arch-dating.js';
 import { calendarEvents, shabbatStudy } from '../calendar-lessons.js';
 import { belongsTo, parseCatalogue } from '../catalogue.js';
 import { chapters, languages, plaza, ui } from '../content.js';
@@ -193,7 +194,7 @@ test('browser and desktop versions follow VERSION and scene options localize', (
 const entries = parseCatalogue(readFileSync(new URL('../docs/SOURCES.tsv', import.meta.url), 'utf8'));
 
 test('catalogue maps ranges and the prologue without conflating them', () => {
-  assert.equal(entries.length, 467);
+  assert.equal(entries.length, 468);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
   assert.ok(entries.some(entry => entry.url === photo.url && belongsTo(entry, 0) && belongsTo(entry, 23)));
   assert.ok(entries.some(entry => entry.url === photo.historyUrl && belongsTo(entry, 23)));
@@ -217,6 +218,14 @@ test('the reservoir exercise links the preliminary and radiocarbon reports separ
     const record = entries.find(entry => entry.id === id);
     assert.equal(record.url,reservoirSources[index]);
     assert.ok(belongsTo(record,19));
+  }
+});
+
+test('the arch exercise links the physical structure and the modeled dates', () => {
+  for (const [index,id] of ['H03','H03A'].entries()) {
+    const record = entries.find(entry => entry.id === id);
+    assert.equal(record.url,archSources[index]);
+    assert.ok(belongsTo(record,6));
   }
 });
 

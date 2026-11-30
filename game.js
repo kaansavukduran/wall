@@ -105,6 +105,12 @@ const reservoirLabels = {
   he:['מאגר המים מתחת לקשת וילסון','החתך נטען…','החתך לא נפתח. רעננו ונסו שוב.'],
   az:['Vilson tağının altındakı su anbarı','Kəsik açılır…','Kəsik açıla bilmədi. Səhifəni yenilə və yenidən cəhd et.'],
 };
+const archDatingLabels = {
+  tr:['Wilson Kemeri’nin yaşı nasıl ölçülür?','Çalışma açılıyor…','Çalışma açılamadı. Sayfayı yenileyip tekrar dene.'],
+  en:['How do we date Wilson’s Arch?','Opening the activity…','The activity could not open. Reload and try again.'],
+  he:['איך מתארכים את קשת וילסון?','הפעילות נטענת…','הפעילות לא נפתחה. רעננו ונסו שוב.'],
+  az:['Vilson tağının yaşı necə ölçülür?','Tapşırıq açılır…','Tapşırıq açıla bilmədi. Səhifəni yenilə və yenidən cəhd et.'],
+};
 const firstFruitsLabels = {
   tr:['İlk ürün sepeti','Sahne yükleniyor…','Sahne açılamadı. Yeniden açmayı dene.'],
   en:['The first-fruits basket','Loading the scene…','The scene could not open. Try opening it again.'],
@@ -251,6 +257,7 @@ export async function start(initialLanguage) {
   const displacement = find('displacement');
   const kingdomMap = find('kingdom-map');
   const platform = find('platform-assembly');
+  const archDating = find('arch-dating');
   const firstFruits = find('first-fruits');
   const barKosibaLetter = find('bar-kosiba-letter');
   const quarterMap = find('quarter-map');
@@ -280,6 +287,7 @@ export async function start(initialLanguage) {
   const barKosibaView = {};
   const quarterMapView = {};
   const reservoirView = {phase:0,answer:null};
+  const archDatingView = {phase:0,sample:null};
   const wallTransferView = {};
   const messianicView = {};
   const mandateView = {};
@@ -448,6 +456,9 @@ export async function start(initialLanguage) {
   const refreshPlatform = connectDisclosure('platform-assembly', platformLabels, () =>
     import('./platform-assembly.js').then(({mountPlatformAssembly}) =>
       (panel, current) => mountPlatformAssembly(panel,current,platformView)));
+  const refreshArchDating = connectDisclosure('arch-dating', archDatingLabels, () =>
+    import('./arch-dating.js').then(({mountArchDating}) =>
+      (panel, current, index) => mountArchDating(panel,index,archDatingView)));
   const refreshFirstFruits = connectDisclosure('first-fruits', firstFruitsLabels, () =>
     import('./first-fruits.js').then(({mountFirstFruits}) =>
       (panel, current, index) => mountFirstFruits(panel,index,firstFruitsView,appearance.reducedMotion)));
@@ -626,6 +637,8 @@ export async function start(initialLanguage) {
     if (!kingdomMap.hidden) refreshKingdomMap();
     platform.hidden = episode.id !== 6;
     if (!platform.hidden) refreshPlatform();
+    archDating.hidden = episode.id !== 6;
+    if (!archDating.hidden) refreshArchDating();
     firstFruits.hidden = episode.id !== 7;
     if (!firstFruits.hidden) refreshFirstFruits();
     barKosibaLetter.hidden = episode.id !== 10;
@@ -680,6 +693,7 @@ export async function start(initialLanguage) {
     kingdomMap.open = false;
     barKosibaLetter.open = false;
     reservoir.open = false;
+    archDating.open = false;
     talmud.open = false;
     transfer.open = false;
     labState.word.length = 0;

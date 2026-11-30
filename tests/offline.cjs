@@ -64,6 +64,15 @@ async function main() {
     await assembly.locator('[data-platform-part="0"]').tap();
     await assembly.locator('[data-platform-place="0"]').tap();
     assert.match(await assembly.locator('.platform-feedback').textContent(),/İstinad divarı/);
+    const arch = model.page.locator('#arch-dating');
+    await arch.locator('summary').tap();
+    await arch.locator('.arch-samples button').first().tap();
+    const footprint = arch.locator('canvas');
+    await footprint.waitFor();
+    const initial = await footprint.evaluate(canvas => canvas.toDataURL());
+    await arch.locator('.arch-phases button').last().tap();
+    assert.match(await arch.locator('figcaption').textContent(),/30–60/);
+    assert.notEqual(await footprint.evaluate(canvas => canvas.toDataURL()),initial);
     assert.deepEqual(model.requests,[]);
     assert.deepEqual(model.errors,[]);
     await model.page.close();
