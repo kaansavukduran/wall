@@ -4,12 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121a22">
 <title>WALL</title>
-<link rel="stylesheet" href="./runtime-0.8.48-e3c21b6062ef/style.css">
+<link rel="stylesheet" href="./runtime-0.8.49-542dabe7d9e2/style.css">
 <body>
 <section id="boot" aria-label="Fragaria Interactive">
   <div class="boot-shell">
     <div class="boot-brand">
-      <img src="./runtime-0.8.48-e3c21b6062ef/assets/fragaria-strawberry.png" alt="" width="116" height="130">
+      <img src="./runtime-0.8.49-542dabe7d9e2/assets/fragaria-strawberry.png" alt="" width="116" height="130">
       <h1>Fragaria<br>Interactive</h1>
     </div>
     <div class="boot-load">
@@ -19,7 +19,7 @@
       <button id="retry" hidden>Yeniden dene</button>
     </div>
   </div>
-  <small dir="ltr">v0.8.48</small>
+  <small dir="ltr">v0.8.49</small>
 </section>
 <div id="app" hidden>
   <header class="top">
@@ -55,7 +55,8 @@
       <div id="workbench" hidden><p></p><div></div><output aria-live="polite"></output><small></small></div>
       <div id="models" hidden><p></p><div></div><output></output><a id="model-reference" target="_blank" rel="noopener noreferrer" hidden></a></div>
       <details id="kingdom-map" hidden><summary></summary><p role="status" hidden></p><div></div></details>
-      <details id="platform-assembly" hidden><summary></summary><p role="status" hidden></p><div></div></details>
+      <details id="platform-assembly" name="chapter-6-workshop" hidden><summary></summary><p role="status" hidden></p><div></div></details>
+      <details id="arch-dating" name="chapter-6-workshop" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="first-fruits" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="bar-kosiba-letter" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="wall-transfer" hidden><summary></summary><p role="status" hidden></p><div></div></details>
@@ -148,7 +149,7 @@
     </section>
     </div>
   </main>
-  <footer><span>Fragaria Interactive</span><a id="download" href="https://github.com/kaansavukduran/wall/releases" target="_blank" rel="noopener noreferrer"></a><span dir="ltr">v0.8.48</span></footer>
+  <footer><span>Fragaria Interactive</span><a id="download" href="https://github.com/kaansavukduran/wall/releases" target="_blank" rel="noopener noreferrer"></a><span dir="ltr">v0.8.49</span></footer>
 </div>
 <dialog id="reader" aria-labelledby="reader-title"><h2 id="reader-title"></h2><p></p><a target="_blank" rel="noopener noreferrer"></a><details id="catalogue"><summary></summary><p role="status"></p><ul></ul></details><form method="dialog"><button></button></form></dialog>
 <dialog id="chapters" aria-labelledby="chapters-title"><h2 id="chapters-title"></h2><ol></ol><form method="dialog"><button></button></form></dialog>
@@ -187,7 +188,7 @@
   <h2 id="photo-title" tabindex="-1" autofocus></h2>
   <div class="photo-layout">
     <figure>
-      <img loading="lazy" src="./runtime-0.8.48-e3c21b6062ef/assets/matpc-14762.jpg" width="433" height="640" alt="">
+      <img loading="lazy" src="./runtime-0.8.49-542dabe7d9e2/assets/matpc-14762.jpg" width="433" height="640" alt="">
       <figcaption></figcaption>
       <a id="photo-source" target="_blank" rel="noopener noreferrer"></a>
     </figure>
@@ -470,6 +471,24 @@
   </ul>
 </template>
 
+<template id="arch-dating-template">
+  <p></p>
+  <fieldset class="arch-samples">
+    <legend></legend>
+    <div><button type="button"></button><button type="button"></button></div>
+    <p role="status"></p>
+  </fieldset>
+  <fieldset class="arch-phases" hidden>
+    <legend></legend>
+    <div><button type="button"></button><button type="button"></button></div>
+    <figure><canvas width="128" height="76" aria-hidden="true" hidden></canvas><figcaption aria-live="polite"></figcaption></figure>
+  </fieldset>
+  <ul>
+    <li><a target="_blank" rel="noopener noreferrer"></a></li>
+    <li><a target="_blank" rel="noopener noreferrer"></a></li>
+  </ul>
+</template>
+
 <template id="first-fruits-template">
   <p></p>
   <canvas width="96" height="64" aria-hidden="true" hidden></canvas>
@@ -629,6 +648,6 @@
     </section>
   </article>
 </template>
-<script type="module" src="./runtime-0.8.48-e3c21b6062ef/start.js"></script>
+<script type="module" src="./runtime-0.8.49-542dabe7d9e2/start.js"></script>
 </body>
 </html>
