@@ -38,10 +38,34 @@ try {
   await click('#arch-dating > summary');
   const sample='#arch-dating .arch-samples button:first-child';
   await until('The sample options did not load',()=>visible(sample));
-  await evaluate(`${select(sample)}.focus()`);
-  adb('shell','input','gamepad','keyevent','KEYCODE_BUTTON_A');
   const canvas='#arch-dating canvas';
-  await until('The gamepad choice did not reveal the sprite',()=>visible(canvas));
+  await evaluate(`(() => {
+    const sample=${select(sample)};
+    window.archInputTrace=[];
+    window.addEventListener('wall-controller',event=>archInputTrace.push([event.detail,document.activeElement===sample]));
+    sample.addEventListener('click',()=>archInputTrace.push('sample clicked'));
+    window.addEventListener('error',event=>archInputTrace.push(event.message ?? 'resource error'));
+    sample.scrollIntoView({block:'center'});
+    sample.focus({preventScroll:true});
+  })()`);
+  assert.equal(await evaluate(`${select(sample)}===document.activeElement`),true);
+  adb('shell','input','gamepad','keyevent','KEYCODE_BUTTON_A');
+  try {
+    await until('The gamepad did not select the mortar sample',
+      ()=>evaluate(`${select(sample)}.getAttribute('aria-pressed')==='true'`));
+    await until('The selected sample did not reveal the sprite',()=>visible(canvas));
+  } catch (error) {
+    const trace=await evaluate(`({
+      events:archInputTrace,
+      hasFocus:document.hasFocus(),
+      activeControl:document.activeElement?.outerHTML.slice(0,140),
+      canvasHidden:${select(canvas)}.hidden,
+      resultsHidden:document.querySelector('.arch-phases').hidden,
+      asset:performance.getEntriesByType('resource').filter(entry=>entry.name.includes('arch-dating')).map(entry=>[entry.name,entry.responseStatus]),
+    })`);
+    console.error(JSON.stringify(trace));
+    throw error;
+  }
   assert.equal(await evaluate(`${select(sample)}===document.activeElement`),true);
   assert.match(await value('#arch-dating figcaption','textContent'),/22–11/);
   const frame=()=>evaluate(`${select(canvas)}.toDataURL()`);
