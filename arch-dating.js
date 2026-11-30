@@ -56,7 +56,7 @@ const copy = [
   },
   {
     introduction:'Vilson tağı Məbəd dağı platformasına gedən körpünün şərq ucunda idi. Qazıntı qrupu tikinti mərhələlərini tarixləndirmək üçün yanmış üzvi qalıqları araşdırdı.',
-    question:'Tağın tikinti vaxtını müəyyənləşdirmək üçün hansı nümunəni seçərdin?',
+    question:'Tağın tikinti tarixini hansı nümunə göstərə bilər?',
     samples:['Daşların arasındakı tikinti məhlulunda yanmış toxum','Daşların arasına sonradan yığılmış torpaqda kömür'],
     feedback:[
       'Qısaömürlü toxum tikinti məhlulunun içində qalıb. Belə bir nümunənin yaşı tikinti mərhələsinə daha yaxın ola bilər.',

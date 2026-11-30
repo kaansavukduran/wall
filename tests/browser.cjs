@@ -413,6 +413,8 @@ async function main() {
           const phase = index => arch.locator('.arch-phases button').nth(index);
           const progress = () => page.evaluate(() => localStorage.getItem('wall.progress.v1'));
           const saved = await progress();
+          const priorSize = await page.evaluate(() => document.documentElement.style.fontSize);
+          if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
           const activity = page.waitForResponse(response => response.url().endsWith('/arch-dating.js'));
           await assembly.locator('summary').press('Enter');
           await arch.locator('summary').press('Enter');
@@ -440,6 +442,10 @@ async function main() {
           await phase(1).waitFor();
           assert.match(await arch.locator('a').last().getAttribute('href'),/0233307$/);
           assert.equal(await progress(),saved);
+          if (width === 320) {
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),false);
+            await page.evaluate(size => { document.documentElement.style.fontSize = size; },priorSize);
+          }
           await arch.locator('summary').press('Enter');
         }
         if (episode.id === 8) {
