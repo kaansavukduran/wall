@@ -111,6 +111,12 @@ const archDatingLabels = {
   he:['איך מתארכים את קשת וילסון?','הפעילות נטענת…','הפעילות לא נפתחה. רעננו ונסו שוב.'],
   az:['Vilson tağının yaşı necə ölçülür?','Tapşırıq açılır…','Tapşırıq açıla bilmədi. Səhifəni yenilə və yenidən cəhd et.'],
 };
+const babylonDeskLabels = {
+  tr:['Babil sarayındaki yağ kaydı','Belgeler açılıyor…','Belgeler açılamadı. Sayfayı yenileyip tekrar dene.'],
+  en:['The Babylonian palace’s oil record','Opening the records…','The records could not open. Reload and try again.'],
+  he:['רישום השמן של הארמון בבבל','התעודות נטענות…','התעודות לא נפתחו. רעננו ונסו שוב.'],
+  az:['Babil sarayının yağ qeydi','Sənədlər açılır…','Sənədlər açıla bilmədi. Səhifəni yenilə və yenidən cəhd et.'],
+};
 const firstFruitsLabels = {
   tr:['İlk ürün sepeti','Sahne yükleniyor…','Sahne açılamadı. Yeniden açmayı dene.'],
   en:['The first-fruits basket','Loading the scene…','The scene could not open. Try opening it again.'],
@@ -258,6 +264,7 @@ export async function start(initialLanguage) {
   const kingdomMap = find('kingdom-map');
   const platform = find('platform-assembly');
   const archDating = find('arch-dating');
+  const babylonDesk = find('babylon-desk');
   const firstFruits = find('first-fruits');
   const barKosibaLetter = find('bar-kosiba-letter');
   const quarterMap = find('quarter-map');
@@ -288,6 +295,7 @@ export async function start(initialLanguage) {
   const quarterMapView = {};
   const reservoirView = {phase:0,answer:null};
   const archDatingView = {phase:0,sample:null};
+  const babylonDeskView = {selected:null};
   const wallTransferView = {};
   const messianicView = {};
   const mandateView = {};
@@ -459,6 +467,9 @@ export async function start(initialLanguage) {
   const refreshArchDating = connectDisclosure('arch-dating', archDatingLabels, () =>
     import('./arch-dating.js').then(({mountArchDating}) =>
       (panel, current, index) => mountArchDating(panel,index,archDatingView)));
+  const refreshBabylonDesk = connectDisclosure('babylon-desk', babylonDeskLabels, () =>
+    import('./babylon-desk.js').then(({mountBabylonDesk}) =>
+      (panel, current, index) => mountBabylonDesk(panel,index,babylonDeskView)));
   const refreshFirstFruits = connectDisclosure('first-fruits', firstFruitsLabels, () =>
     import('./first-fruits.js').then(({mountFirstFruits}) =>
       (panel, current, index) => mountFirstFruits(panel,index,firstFruitsView,appearance.reducedMotion)));
@@ -639,6 +650,8 @@ export async function start(initialLanguage) {
     if (!platform.hidden) refreshPlatform();
     archDating.hidden = episode.id !== 6;
     if (!archDating.hidden) refreshArchDating();
+    babylonDesk.hidden = episode.id !== 3;
+    if (!babylonDesk.hidden) refreshBabylonDesk();
     firstFruits.hidden = episode.id !== 7;
     if (!firstFruits.hidden) refreshFirstFruits();
     barKosibaLetter.hidden = episode.id !== 10;
@@ -694,6 +707,7 @@ export async function start(initialLanguage) {
     barKosibaLetter.open = false;
     reservoir.open = false;
     archDating.open = false;
+    babylonDesk.open = false;
     talmud.open = false;
     transfer.open = false;
     labState.word.length = 0;

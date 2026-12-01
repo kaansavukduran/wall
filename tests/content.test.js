@@ -13,6 +13,7 @@ import { bakuCopy, bakuStops } from '../baku-lessons.js';
 import { letterSources } from '../bar-kosiba-letter.js';
 import { reservoirSources } from '../reservoir.js';
 import { archSources } from '../arch-dating.js';
+import { babylonSources } from '../babylon-desk.js';
 import { calendarEvents, shabbatStudy } from '../calendar-lessons.js';
 import { belongsTo, parseCatalogue } from '../catalogue.js';
 import { chapters, languages, plaza, ui } from '../content.js';
@@ -194,7 +195,7 @@ test('browser and desktop versions follow VERSION and scene options localize', (
 const entries = parseCatalogue(readFileSync(new URL('../docs/SOURCES.tsv', import.meta.url), 'utf8'));
 
 test('catalogue maps ranges and the prologue without conflating them', () => {
-  assert.equal(entries.length, 468);
+  assert.equal(entries.length, 470);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
   assert.ok(entries.some(entry => entry.url === photo.url && belongsTo(entry, 0) && belongsTo(entry, 23)));
   assert.ok(entries.some(entry => entry.url === photo.historyUrl && belongsTo(entry, 23)));
@@ -227,6 +228,15 @@ test('the arch exercise links the physical structure and the modeled dates', () 
     assert.equal(record.url,archSources[index]);
     assert.ok(belongsTo(record,6));
   }
+});
+
+test('the Babylon desk links three distinct types of evidence', () => {
+  for (const [index,id] of ['D01','D01A','D01B'].entries()) {
+    const record = entries.find(entry => entry.id === id);
+    assert.equal(record.url,babylonSources[index]);
+    assert.ok(belongsTo(record,3));
+  }
+  assert.match(ancientLessons[3].cards[0].date[0],/597.*550–400/);
 });
 
 test('the late Mandate exercise orders the strike, commission and policy with chapter sources', () => {

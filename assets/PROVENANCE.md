@@ -1,5 +1,7 @@
 # Asset provenance
 
+- `vat-16378.jpg` is the museum’s 586×600 front-face rendition of VAT 16378, used as provided. Photo credit: Staatliche Museen zu Berlin, Vorderasiatisches Museum / Olaf M. Teßmer. CC BY-SA 4.0. https://search.smb.museum/en/object/obj-1743721 https://search.smb.museum/media/images/thumbs/large/393/005/5393795.jpg https://creativecommons.org/licenses/by-sa/4.0/
+
 - Fragaria strawberry, owner-supplied logo from kaansavukduran/aion_endless_run at 5aefcc659b5c9f6dd6f968ae0dc85dc44d7b4ed4. Browser-sized derivative. Reference scene: loading.tscn, scripts/brand_loading.gd and packaging/web_splash.html. The web layout was reimplemented using the reference proportions and real loading states.
 - Pixelify Sans from the same repository and revision. Licensed under the included SIL Open Font License.
 - Visitor sprite sheet and procedural landscape were authored for WALL.

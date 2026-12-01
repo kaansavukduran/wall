@@ -54,6 +54,20 @@ async function main() {
     assert.deepEqual(first.errors,[]);
     await first.page.close();
 
+    const babylon = await openOffline(browser,'#chapter-3',() => {
+      localStorage.setItem('wall.progress.v1',JSON.stringify({active:'3',completed:['plaza','1','2']}));
+    });
+    const desk = babylon.page.locator('#babylon-desk');
+    await desk.locator('summary').tap();
+    await desk.locator('button').nth(1).tap();
+    const tablet = desk.locator('figure img');
+    await tablet.waitFor();
+    await tablet.evaluate(element => element.decode());
+    assert.equal(await tablet.evaluate(element => element.naturalWidth),586);
+    assert.deepEqual(babylon.requests,[]);
+    assert.deepEqual(babylon.errors,[]);
+    await babylon.page.close();
+
     const model = await openOffline(browser,'#chapter-6',() => {
       localStorage.setItem('wall.progress.v1',JSON.stringify({
         active:'6',completed:['plaza','1','2','3','4','5'],

@@ -110,9 +110,9 @@ export const ancientLessons = {
     cards: [
       {
         title: ['Babil Kroniği BM 21946', 'Babylonian Chronicle BM 21946', 'הכרוניקה הבבלית BM 21946', 'Babil salnaməsi BM 21946'],
-        date: ['MÖ 597 olayı; tablet MÖ 6. yy', 'Event in 597 BCE; tablet from 6th c. BCE', 'האירוע ב-597 לפנה״ס; הלוח מן המאה השישית לפנה״ס', 'Hadisə e.ə. 597; lövhə e.ə. VI əsr'],
+        date: ['MÖ 597 olayı; eldeki tablet MÖ 550–400', 'Event in 597 BCE; surviving tablet dated 550–400 BCE', 'אירוע בשנת 597 לפנה״ס; הלוח שבידינו מתוארך ל־550–400 לפנה״ס', 'Hadisə e.ə. 597; qalan lövhə e.ə. 550–400-cü illərə aiddir'],
         description: [
-          'Babil yıllığı, Nebukadnezar’ın saltanatının yedinci yılında “Yahuda kenti”nin ele geçirildiğini kaydeder. Tarihçiler bu kenti Kudüs’le, tutsak kralı Yehoyakin’le eşleştirir.',
+          'Babil kroniği Nebukadnezar’ın yedinci yılında, Adar ayında “Yahuda kenti”nin ve kralının ele geçirildiğini yazar. Tarihçiler kenti Kudüs, kralı Yehoyakin olarak tanımlar.',
           'The Babylonian chronicle records capture of the “city of Judah” in Adar, year 7, and the king’s capture. The city is usually identified as Jerusalem and the king as Jehoiachin; the tablet does not name the city explicitly.',
           'הכרוניקה הבבלית מתעדת את כיבוש „עיר יהודה” בחודש אדר, בשנה השביעית, ואת לכידת המלך. מקובל לזהות את העיר עם ירושלים ואת המלך עם יהויכין; הלוח אינו מציין את שם העיר במפורש.',
           'Babil salnaməsi 7-ci ildə Adar ayında “Yəhuda şəhəri”nin alınmasını və padşahın əsir tutulmasını qeyd edir. Şəhər adətən Yerusəlim, padşah isə Yehoyakin sayılır; lövhədə şəhərin adı açıq yazılmayıb.'

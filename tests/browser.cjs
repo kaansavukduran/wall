@@ -348,6 +348,43 @@ async function main() {
           await ritual.locator('summary').press('Enter');
           await page.emulateMedia({reducedMotion:'no-preference'});
         }
+        if (episode.id === 3) {
+          const desk = page.locator('#babylon-desk');
+          const choice = index => desk.locator('button').nth(index);
+          const photo = desk.locator('figure');
+          const image = photo.locator('img');
+          const saved = await page.evaluate(() => localStorage.getItem('wall.progress.v1'));
+          const priorSize = await page.evaluate(() => document.documentElement.style.fontSize);
+          if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+          const load = page.waitForResponse(response => response.url().endsWith('/babylon-desk.js'));
+          await desk.locator('summary').press('Enter');
+          assert.ok((await load).ok());
+          await choice(0).press('Enter');
+          assert.match(await desk.locator('article > p').first().textContent(),/597.*550–400/);
+          assert.equal(await image.getAttribute('src'),null);
+          const photoLoad = page.waitForResponse(response => response.url().endsWith('/vat-16378.jpg'));
+          if (width === 320) await choice(1).tap();
+          else await choice(1).press('Enter');
+          assert.ok((await photoLoad).ok());
+          await image.evaluate(element => element.decode());
+          assert.equal(await image.evaluate(element => element.naturalWidth),586);
+          assert.match(await photo.locator('figcaption').textContent(),/Olaf M\. Teßmer/);
+          await choice(2).press('Enter');
+          assert.equal(await photo.isHidden(),true);
+          assert.match(await desk.locator('article > p').first().textContent(),/37/);
+          assert.match(await desk.locator('article > a').getAttribute('href'),/25[.]27-30$/);
+          await page.selectOption('#lang',locale === 'he' ? 'az' : 'he');
+          await choice(2).waitFor();
+          assert.equal(await choice(2).getAttribute('aria-pressed'),'true');
+          await page.selectOption('#lang',locale);
+          await choice(1).press('Enter');
+          assert.equal(await page.evaluate(() => localStorage.getItem('wall.progress.v1')),saved);
+          if (width === 320) {
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),false);
+            await page.evaluate(size => { document.documentElement.style.fontSize = size; },priorSize);
+          }
+          await desk.locator('summary').press('Enter');
+        }
         if (episode.id === 4) {
           for (const card of [2,0,1]) await page.click('[data-sequence="' + card + '"]');
           const dates = await page.locator('#sequence li').allTextContents();

@@ -38,6 +38,7 @@ try {
     ['bar-kosiba-letter.js','assets/bar-kosiba-letter.png','image/png'],
     ['reservoir.js','assets/reservoir.png','image/png'],
     ['arch-dating.js','assets/arch-dating.png','image/png'],
+    ['babylon-desk.js','assets/vat-16378.jpg','image/jpeg'],
     ['wall-transfer-lessons.js','assets/western-wall-2016.jpg','image/jpeg'],
     ['early-modern-lessons.js','assets/bergheim-1865.jpg','image/jpeg'],
     ['catalogue.js','docs/SOURCES.tsv','text/tab-separated-values;charset=utf-8'],
