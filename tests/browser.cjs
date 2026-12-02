@@ -2117,8 +2117,12 @@ async function main() {
           const shell = boot.querySelector('.boot-shell').getBoundingClientRect();
           const version = boot.querySelector('small').getBoundingClientRect();
           const logo = boot.querySelector('img').getBoundingClientRect();
+          const heading = boot.querySelector('h1').getBoundingClientRect();
+          const load = boot.querySelector('.boot-load').getBoundingClientRect();
+          const separated = heading.bottom <= load.top || load.bottom <= heading.top ||
+            heading.right <= load.left || load.right <= heading.left;
           return Math.min(logo.width,logo.height) >= 128 &&
-            version.top >= shell.bottom && document.documentElement.scrollWidth <= innerWidth;
+            separated && version.top >= shell.bottom && document.documentElement.scrollWidth <= innerWidth;
         }),locale + ' ' + width + '×' + height + ' loading screen');
       }
       await recovery.unroute('**/visitor.png');

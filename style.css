@@ -38,13 +38,14 @@ button:disabled{opacity:.52;cursor:default}
 #boot h1{font:400 clamp(28px,6vw,40px)/1.1 Pixelify,system-ui,sans-serif;margin:0;letter-spacing:1px}
 .boot-load{inline-size:min(76vw,380px);max-inline-size:100%;text-align:center}
 #boot p{font:400 1.5rem/1.2 Pixelify,system-ui,sans-serif;margin:0 0 12px}
+#retry{max-inline-size:100%;overflow-wrap:anywhere}
 .boot-load span{color:#ed394e;font-size:1.25rem}
 #boot small{grid-row:3;justify-self:left;align-self:end;font:400 1rem Pixelify,system-ui,sans-serif}
 .segments{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;height:22px;padding:3px;margin:8px 0;background:#17121c;border:3px solid #403a4e}
 .segments i{background:#ed394e;opacity:.65}
 #boot[data-failed] .segments,#boot[data-failed] .boot-load span{display:none}
 @media(orientation:portrait){.boot-shell{gap:clamp(20px,5vh,50px)}}
-@media(max-height:450px) and (min-width:550px){.boot-shell{flex-direction:row;justify-content:center;gap:clamp(12px,4vw,32px)}.boot-brand{flex-direction:row;gap:.5rem}.boot-load{inline-size:min(46vw,380px);min-inline-size:0}}
+@media(max-height:450px) and (min-width:550px){.boot-shell{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(0,1fr);justify-items:center;gap:clamp(12px,4vw,32px)}.boot-brand{gap:.5rem}.boot-load{inline-size:100%;min-inline-size:0}}
 .top,main,footer,#storage-notice{inline-size:min(69rem,100% - 2rem);margin-inline:auto}
 .top,footer{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding-block:.8rem}
 .top .mark{font:700 2rem Pixelify,system-ui;text-decoration:none;margin-inline-end:auto;color:var(--ink);letter-spacing:.08em}
@@ -60,6 +61,7 @@ canvas{display:block;inline-size:100%;height:auto;image-rendering:pixelated}
 .era{display:block;border:0;border-radius:0;padding:.35rem .6rem;font-size:.83rem}
 .controls{display:flex;justify-content:center;gap:.35rem;flex-wrap:wrap;padding:.35rem}
 .controls button{inline-size:var(--game-min);min-inline-size:min(100%,var(--game-min));max-inline-size:100%;min-block-size:var(--game-min);overflow-wrap:anywhere;touch-action:manipulation}
+.controls [data-move]{font-size:2rem;line-height:1}
 .story{display:grid;align-content:start;gap:1rem;padding:1.1rem;background:var(--paper);border:1px solid var(--edge);border-block-start:0}
 .story>*{min-inline-size:0}
 @media(min-width:52rem){#campaign{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:1rem;align-items:start}.story{border-block-start:1px solid var(--edge);min-block-size:18rem}}
