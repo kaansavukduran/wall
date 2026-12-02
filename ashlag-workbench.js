@@ -3,6 +3,7 @@ import { ashlagCopy, ashlagPhases, ashlagScreen } from './ashlag-lessons.js';
 function drawDiagram(canvas, phase, screen) {
   const context = canvas.getContext('2d');
   if (!context) return;
+  context.setTransform(canvas.width / 160, 0, 0, canvas.height / 80, 0, 0);
   function block(color,x,y,width,height) {
     context.fillStyle = color;
     context.fillRect(x,y,width,height);

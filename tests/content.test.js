@@ -803,6 +803,26 @@ test('the Hebrew workbench handles the 22 letters, five standard final values an
   }
 });
 
+test('each sprite frame and canvas backing store has both sides at least 128 pixels', () => {
+  const sheets = {
+    'arch-dating.png':[2,1], 'baku-archive.png':[4,3], 'bar-kosiba-letter.png':[4,1],
+    'culture-objects.png':[4,2], 'daily-props.png':[4,2], 'first-fruits.png':[5,1],
+    'geniza-letters.png':[3,2], 'kotel-props.png':[5,2], 'reservoir.png':[2,1],
+    'study-circle.png':[3,2], 'visitor.png':[4,1],
+  };
+  for (const name of readdirSync('assets').filter(name => name.endsWith('.png'))) {
+    const [columns, rows] = sheets[name] ?? [1,1];
+    const png = readFileSync(join('assets',name));
+    assert.equal(png.toString('ascii',12,16),'IHDR',name);
+    const width = png.readUInt32BE(16) / columns;
+    const height = png.readUInt32BE(20) / rows;
+    assert.ok(Number.isInteger(width) && Number.isInteger(height) && Math.min(width,height) >= 128,
+      `${name}: ${width}×${height} per frame`);
+  }
+  const canvases = readFileSync('index.html','utf8').matchAll(/<canvas\b[^>]*\bwidth="(\d+)" height="(\d+)"/g);
+  for (const [tag,width,height] of canvases) assert.ok(Math.min(width,height) >= 128,tag);
+});
+
 test('each exported HTML document references its own release files', () => {
   const directory = mkdtempSync(join(tmpdir(), 'wall-release-check-'));
   try {

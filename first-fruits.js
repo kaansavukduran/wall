@@ -1,5 +1,3 @@
-const width = 96;
-const height = 64;
 const poseFrames = [0,2,4];
 let sprite;
 
@@ -57,6 +55,7 @@ function loadSprite() {
 export function mountFirstFruits(panel, locale, view, reducedMotion) {
   const fragment = document.getElementById('first-fruits-template').content.cloneNode(true);
   const [intro,canvas,note,button,source] = fragment.children;
+  const {width, height} = canvas;
   const context = canvas.getContext('2d',{alpha:false});
   let image;
   let finalFrame;

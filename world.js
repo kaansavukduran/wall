@@ -1,4 +1,6 @@
 export const visitorBounds = [16,464];
+const visitorFrameWidth = 128;
+const visitorFrameHeight = 192;
 
 export async function makeWorld(canvas, reducedMotion) {
   const sprite = new Image();
@@ -844,7 +846,8 @@ export async function makeWorld(canvas, reducedMotion) {
     context.save();
     context.translate(x, 207);
     context.scale(facing, 1);
-    context.drawImage(sprite, frame * 16, 0, 16, 24, -16, -48, 32, 48);
+    context.drawImage(sprite, frame * visitorFrameWidth, 0, visitorFrameWidth, visitorFrameHeight,
+      -16, -48, 32, 48);
     context.restore();
   }
   return {

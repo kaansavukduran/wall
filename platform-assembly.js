@@ -64,16 +64,19 @@ const pieces = [
   { box: [47,35,158,10], color:'#e8c791', lines:'#a07c53' },
 ];
 const pieceOrder = [1,2,0];
+const sectionWidth = 240;
+const sectionHeight = 112;
 
 function drawSection(canvas, placed) {
   const context = canvas.getContext('2d');
+  context.setTransform(canvas.width / sectionWidth, 0, 0, canvas.height / sectionHeight, 0, 0);
   function block(fill, x, y, width, height) {
     context.fillStyle = fill;
     context.fillRect(x,y,width,height);
   }
-  block('#49616a',0,0,240,112);
-  block('#514139',0,94,240,18);
-  block('#947457',0,94,240,3);
+  block('#49616a',0,0,sectionWidth,sectionHeight);
+  block('#514139',0,94,sectionWidth,18);
+  block('#947457',0,94,sectionWidth,3);
   for (let index = 0; index < pieces.length; index++) {
     const {box,color,lines} = pieces[index];
     const [x,y,width,height] = box;
@@ -150,8 +153,8 @@ export function mountPlatformAssembly(panel, language, view) {
 
   diagram.addEventListener('click', event => {
     const bounds = diagram.getBoundingClientRect();
-    const x = (event.clientX-bounds.left)*diagram.width/bounds.width;
-    const y = (event.clientY-bounds.top)*diagram.height/bounds.height;
+    const x = (event.clientX-bounds.left)*sectionWidth/bounds.width;
+    const y = (event.clientY-bounds.top)*sectionHeight/bounds.height;
     const index = pieces.findIndex(({box:[left,top,width,height]}) =>
       x >= left && x < left+width && y >= top && y < top+height);
     if (index !== -1) place(index,false);

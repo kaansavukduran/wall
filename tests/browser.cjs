@@ -94,6 +94,10 @@ async function main() {
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#settings-button').evaluate(el => el === document.activeElement),true);
       await enterCampaign(page, width === 320 ? 'tap' : 'keyboard');
+      assert.ok(await page.locator('#controls button').evaluateAll(buttons => buttons.every(button => {
+        const {left,right,width,height} = button.getBoundingClientRect();
+        return width >= 128 && height >= 128 && left >= 0 && right <= innerWidth;
+      })),locale + ' movement and inspection targets');
       assert.equal(await page.locator('#title').evaluate(title => title === document.activeElement),true);
       const photoTask = page.locator('#title + #photo-button');
       assert.ok(await photoTask.evaluate(button => {
@@ -2112,7 +2116,9 @@ async function main() {
         assert.ok(await recovery.locator('#boot').evaluate(boot => {
           const shell = boot.querySelector('.boot-shell').getBoundingClientRect();
           const version = boot.querySelector('small').getBoundingClientRect();
-          return version.top >= shell.bottom && document.documentElement.scrollWidth <= innerWidth;
+          const logo = boot.querySelector('img').getBoundingClientRect();
+          return Math.min(logo.width,logo.height) >= 128 &&
+            version.top >= shell.bottom && document.documentElement.scrollWidth <= innerWidth;
         }),locale + ' ' + width + '×' + height + ' loading screen');
       }
       await recovery.unroute('**/visitor.png');
