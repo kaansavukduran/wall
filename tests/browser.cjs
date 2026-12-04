@@ -93,6 +93,7 @@ async function main() {
       assert.equal(await page.locator('#settings').evaluate(dialog => dialog.scrollWidth > dialog.clientWidth),false);
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#settings-button').evaluate(el => el === document.activeElement),true);
+      await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
       await enterCampaign(page, width === 320 ? 'tap' : 'keyboard');
       assert.equal(await page.locator('#title').evaluate(title => title === document.activeElement),true);
       if (width === 320) {

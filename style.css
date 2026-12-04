@@ -75,9 +75,9 @@ canvas{display:block;inline-size:100%;height:auto;image-rendering:pixelated}
 .objective,.story{min-inline-size:0;padding:1rem;background:var(--paper);border:1px solid var(--edge)}
 .objective{border-block-end:0}
 .objective h1{inline-size:fit-content;max-inline-size:100%}
-#intro,#controller-hint{margin-block-end:0}
+#intro{margin:0}
+#controller-hint{margin-block-end:0}
 .story{display:grid;align-content:start;gap:1rem;border-block-start:0}
-.story>div:first-child:has(> #evidence[hidden]){display:none}
 .story>*{min-inline-size:0}
 @media(min-width:52em){
   #campaign{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);grid-template-rows:auto 1fr;grid-template-areas:"stage objective" "stage story";column-gap:1rem;align-items:start}
@@ -376,7 +376,7 @@ html[data-reduced-motion] *{scroll-behavior:auto!important}
 #photo{inline-size:min(58rem,100% - 2rem);scroll-padding-block-start:6rem;overscroll-behavior:contain}
 #photo .dialog-heading{flex-wrap:wrap;row-gap:.25rem}
 #photo-task{margin:.5rem 0 0;font-weight:650}
-#photo-clue{padding:.55rem .65rem;background:var(--reading-bg);color:var(--ink)}
+#photo-clue{margin-block:0 .65rem;padding:.55rem .65rem;background:var(--reading-bg);color:var(--ink)}
 .photo-layout{display:grid;gap:1rem;margin-block-start:.75rem}
 .photo-layout>*{min-inline-size:0}
 #photo figure{margin:0;display:grid;gap:.6rem;justify-items:start}

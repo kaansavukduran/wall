@@ -1293,10 +1293,10 @@ export async function start(initialLanguage) {
     photoAnswers[photoExercise()] = position;
     showPhotoObservation();
     comparePhoto();
+    renderPhotoClue();
   }));
 
   comparison.addEventListener('input', comparePhoto);
-  photoPanel.addEventListener('close', renderPhotoClue);
   photoButton.addEventListener('click', () => {
     stop();
     const index = locale();
@@ -1323,6 +1323,7 @@ export async function start(initialLanguage) {
     comparePhoto();
     photoButton.focus({preventScroll:true});
     photoPanel.showModal();
+    photoPanel.scrollTop = 0;
   });
   find('source').addEventListener('click', openSource);
   function renderInspection() {
