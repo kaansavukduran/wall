@@ -58,7 +58,7 @@ try {
   if (expected) {
     assert.equal(await evaluate('document.querySelector("footer > span:last-child").textContent'),expected);
   }
-  const hasSavedChapter = await evaluate("document.querySelector('#chapter').textContent === '1'");
+  const hasSavedChapter = await evaluate("(document.querySelector('#chapter').dataset.chapter ?? document.querySelector('#chapter').textContent) === '1'");
   if (mode === 'resume') {
     assert.ok(hasSavedChapter, 'Chapter 1 was not restored after installing the new build');
     await evaluate("document.querySelector('#episodes-button').click(); document.querySelector('#chapters ol li:first-child button').click()");
@@ -104,7 +104,7 @@ try {
   }
   if (mode === 'advance') {
     await evaluate("document.querySelector('dialog[open]')?.close(); document.querySelector('#next').click()");
-    assert.equal(await evaluate("document.querySelector('#chapter').textContent"),'1');
+    assert.equal(await evaluate("(document.querySelector('#chapter').dataset.chapter ?? document.querySelector('#chapter').textContent)"),'1');
     console.log('The earlier native build saved chapter 1 from normal play.');
   }
   await evaluate("setTimeout(() => window.close(), 100)");

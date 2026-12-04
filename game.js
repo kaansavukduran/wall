@@ -154,6 +154,32 @@ const arrivalCopy = {
   he:['משחק חדש','גלו את תולדות הכותל המערבי. התחילו ברחבה של היום ובחנו תצלום היסטורי.', chapter => `ביקרתם לאחרונה בפרק ״${chapter}״.`],
   az:['Yeni oyun','Qərb divarının tarixini araşdır. Bugünkü meydandan başla və tarixi fotoşəkli nəzərdən keçir.', chapter => `Son açdığın bölmə “${chapter}” idi.`],
 };
+const sceneCopy = {
+  tr:{
+    explore:'Sahneyi keşfet', hint:'Yürümek için okları kullan. Klavyede E ile incele.',
+    position:(chapter,total) => `Bölüm ${chapter} / ${total}`,
+    wall:'Fotoğrafta ve çizimde aynı taş duvar var. Önündeki alan zamanla değişti.',
+    passage:'Eski geçit, Batı Duvarı’nın hemen dibindeydi.',
+  },
+  en:{
+    explore:'Explore the scene', hint:'Use the arrows to walk. On a keyboard, press E to inspect.',
+    position:(chapter,total) => `Chapter ${chapter} of ${total}`,
+    wall:'The photo and drawing show the same stone wall. The space in front changed over time.',
+    passage:'The old passage ran along the foot of the Western Wall.',
+  },
+  he:{
+    explore:'גלו את הסצנה', hint:'השתמשו בחצים כדי ללכת. במקלדת, לחצו על E כדי להתבונן.',
+    position:(chapter,total) => `פרק ${chapter} מתוך ${total}`,
+    wall:'התצלום והאיור מציגים את אותו קיר אבן. השטח שלפניו השתנה עם השנים.',
+    passage:'המעבר הישן עבר למרגלות הכותל המערבי.',
+  },
+  az:{
+    explore:'Səhnəni kəşf et', hint:'Yerimək üçün oxlardan istifadə et. Klaviaturada araşdırmaq üçün E düyməsini bas.',
+    position:(chapter,total) => `Fəsil ${chapter} / ${total}`,
+    wall:'Foto və təsvir eyni daş divarı göstərir. Qarşısındakı sahə zamanla dəyişib.',
+    passage:'Köhnə keçid Qərb Divarının dibində idi.',
+  },
+};
 const storageCopy = {
   tr:[
     'Bazı değişiklikler kaydedilemedi. Çıkmadan önce Ayarlar’dan kayıt metnini kopyalayabilirsin.',
@@ -240,6 +266,8 @@ export async function start(initialLanguage) {
   const appearance = connectAppearance(find('appearance'),read,store);
   const world = await makeWorld(find('world'), appearance.reducedMotion);
   const controls = find('controls');
+  const exploration = find('scene-explore');
+  exploration.open = matchMedia('(min-width: 52em)').matches;
   const options = find('choices');
   const result = find('result');
   const next = find('next');
@@ -321,6 +349,7 @@ export async function start(initialLanguage) {
   let direction = 0;
   let lastPlacement = world.placement();
   let selectedLayer = '';
+  let inspection;
   const photoAnswers = {wall:null,passage:null};
   let studyOption = null;
   let evidenceCard = null;
@@ -597,16 +626,22 @@ export async function start(initialLanguage) {
     chapterStudy.hidden = !link;
     renderTour();
     find('inspect').textContent = labels[1];
+    exploration.querySelector('summary').textContent = sceneCopy[language].explore;
+    find('movement-hint').textContent = sceneCopy[language].hint;
+    renderInspection();
     controls.querySelector('[data-move="-1"]').setAttribute('aria-label', labels[6]);
     controls.querySelector('[data-move="1"]').setAttribute('aria-label', labels[7]);
     find('source').textContent = labels[2];
     find('era').textContent = episode.era[index];
-    find('chapter').textContent = active === 0 ? labels[9] : String(episode.id);
+    find('chapter').dataset.chapter = episodeId(active);
+    find('chapter-position').textContent = active === 0 ? labels[9]
+      : sceneCopy[language].position(active,episodes.length - 1);
     find('title').textContent = text[0];
     find('intro').textContent = text[1];
     photoButton.hidden = active !== 0 && episode.id !== 23;
     photoButton.textContent = (active === 0 ? photo.task : photo.title)[index];
     photoButton.classList.toggle('primary', active === 0 && !finished);
+    renderPhotoClue();
     const restoreNotice = find('restore-notice');
     restoreNotice.hidden = !restored;
     if (restored) restoreNotice.textContent = settingsLabels[language].restored;
@@ -673,8 +708,9 @@ export async function start(initialLanguage) {
     renderEvidence();
     renderLanguageLabs();
     if (focus) {
-      find('title').focus();
-      if (active === 0 && !finished) photoButton.scrollIntoView({block:'nearest',inline:'nearest'});
+      const title = find('title');
+      title.focus({preventScroll:true});
+      title.scrollIntoView({block:'nearest',inline:'nearest'});
     }
   }
 
@@ -696,6 +732,7 @@ export async function start(initialLanguage) {
     }
     active = index;
     selectedLayer = '';
+    inspection = undefined;
     studyOption = null;
     evidenceCard = null;
     evidence.open = false;
@@ -1110,11 +1147,13 @@ export async function start(initialLanguage) {
       button.type = 'button';
       button.textContent = episode.text[locale()][0];
       button.disabled = !unlocked(index);
+      if (index === active) button.setAttribute('aria-current','step');
       button.addEventListener('click', () => { chooser.close(); go(index); });
       item.append(button);
       return item;
     }));
     chooser.showModal();
+    chooser.querySelector('[aria-current="step"]').focus();
   }
 
   function openLibrary(route) {
@@ -1219,6 +1258,13 @@ export async function start(initialLanguage) {
 
   const photoExercise = () => episodes[active].id === 23 ? 'passage' : 'wall';
 
+  function renderPhotoClue() {
+    const clue = find('photo-clue');
+    const exercise = photoExercise();
+    clue.hidden = photoButton.hidden || photoAnswers[exercise] !== 1;
+    clue.textContent = clue.hidden ? '' : sceneCopy[language][exercise];
+  }
+
   function comparePhoto() {
     const index = locale();
     const view = comparison.valueAsNumber;
@@ -1235,7 +1281,7 @@ export async function start(initialLanguage) {
     const exercise = photoExercise();
     const content = photo[exercise];
     const answer = photoAnswers[exercise];
-    compareObservation.querySelector('legend').textContent = content.question[index];
+    find('photo-task').textContent = content.question[index];
     observationChoices.forEach((button, position) => {
       button.textContent = content.places[position][index];
       button.setAttribute('aria-pressed', String(answer === position));
@@ -1250,6 +1296,7 @@ export async function start(initialLanguage) {
   }));
 
   comparison.addEventListener('input', comparePhoto);
+  photoPanel.addEventListener('close', renderPhotoClue);
   photoButton.addEventListener('click', () => {
     stop();
     const index = locale();
@@ -1278,12 +1325,21 @@ export async function start(initialLanguage) {
     photoPanel.showModal();
   });
   find('source').addEventListener('click', openSource);
+  function renderInspection() {
+    find('inspect-clue').textContent = inspection?.[locale()] ?? '';
+  }
+
   function inspect() {
     if (campaign.hidden) return;
     stop();
     world.inspect();
-    options.querySelector('button').focus();
+    const episode = episodes[active];
+    const model = models.find(entry => entry.id === (episode.id ?? 0));
+    const object = model?.options.find(option => option[0] === selectedLayer) ?? model?.options[0];
+    inspection = object?.[2] ?? episode.text.map(text => text[6]);
+    renderInspection();
   }
+  exploration.addEventListener('toggle', () => { if (!exploration.open) stop(); });
   find('inspect').addEventListener('click', inspect);
   find('episodes-button').addEventListener('click', openChapters);
   find('library-button').addEventListener('click', () => openLibrary());

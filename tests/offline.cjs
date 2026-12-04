@@ -44,7 +44,7 @@ async function main() {
     await first.page.tap('#start-campaign');
     await first.page.tap('[data-choice="1"]');
     await first.page.tap('#next');
-    assert.equal(await first.page.locator('#chapter').textContent(),'1');
+    assert.equal(await first.page.locator('#chapter').getAttribute('data-chapter'),'1');
     await first.page.tap('#library-button');
     await first.page.tap('#kabbalah > summary');
     await first.page.selectOption('#kabbalah-lesson', 'zohar-rose-commentaries');

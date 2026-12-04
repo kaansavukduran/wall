@@ -94,11 +94,25 @@ async function main() {
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#settings-button').evaluate(el => el === document.activeElement),true);
       await enterCampaign(page, width === 320 ? 'tap' : 'keyboard');
+      assert.equal(await page.locator('#title').evaluate(title => title === document.activeElement),true);
+      if (width === 320) {
+        assert.equal(await page.locator('#scene-explore').evaluate(panel => panel.open),false);
+        const opening = await page.evaluate(() => {
+          const fits = element => {
+            const {top,bottom} = element.getBoundingClientRect();
+            return top >= 0 && bottom <= innerHeight;
+          };
+          return fits(document.getElementById('world')) && fits(document.getElementById('photo-button'));
+        });
+        assert.ok(opening,locale + ' can see the scene and first action together');
+        await page.locator('#scene-explore summary').tap();
+      }
       assert.ok(await page.locator('#controls button').evaluateAll(buttons => buttons.every(button => {
         const {left,right,width,height} = button.getBoundingClientRect();
         return width >= 128 && height >= 128 && left >= 0 && right <= innerWidth;
       })),locale + ' movement and inspection targets');
-      assert.equal(await page.locator('#title').evaluate(title => title === document.activeElement),true);
+      if (width === 320) await page.locator('#scene-explore summary').tap();
+      await page.locator('#title').evaluate(title => title.focus());
       const photoTask = page.locator('#title + #photo-button');
       assert.ok(await photoTask.evaluate(button => {
         const viewport = button.getBoundingClientRect();
@@ -179,6 +193,7 @@ async function main() {
       assert.equal(await comparison.inputValue(), '1');
       const paired = await picture.evaluate(canvas => canvas.toDataURL());
       if (width === 320) {
+        await comparison.scrollIntoViewIfNeeded();
         assert.ok(await comparison.evaluate(input => input.getBoundingClientRect().bottom <= window.innerHeight));
         await comparison.tap({position:{x:7,y:20}});
         assert.notEqual(await comparison.inputValue(), '1');
@@ -206,11 +221,22 @@ async function main() {
       assert.notEqual(await observation.getByRole('status').innerText(),retry);
       assert.equal(await choices.last().getAttribute('aria-pressed'),'true');
       assert.notEqual(await picture.evaluate(canvas => canvas.toDataURL()),today);
+      assert.ok(await page.locator('#photo form button').evaluate(button => {
+        const {top,bottom} = button.getBoundingClientRect();
+        const panel = button.closest('dialog').getBoundingClientRect();
+        return top >= panel.top && bottom <= panel.bottom;
+      }),locale + ' can close the photo after scrolling its activity');
       assert.equal(await page.locator('#compare-history-source').isVisible(),false);
       await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#photo-button').evaluate(button => button === document.activeElement), true);
+      assert.ok(await page.locator('#photo-clue').isVisible());
       assert.equal(await page.locator('#world').evaluate(el => el.toDataURL()), walkedFrame);
+      if (width === 320) await page.locator('#scene-explore summary').tap();
+      await page.locator('#inspect').press('Enter');
+      assert.ok(await page.locator('#inspect-clue').textContent());
+      assert.equal(await page.locator('#inspect').evaluate(button => document.activeElement === button),true);
+      if (width === 320) await page.locator('#scene-explore summary').tap();
       await page.click('[data-layer="quarter"]');
       assert.notEqual(await page.locator('#models output').textContent(), '');
       await page.click('[data-choice="0"]');
@@ -221,7 +247,7 @@ async function main() {
       const calendarRoutes = {1:['1','pesach'],5:['9','chanukah'],12:['2','lag-baomer']};
       for (const episode of chapters) {
         await page.waitForURL('**/#chapter-' + episode.id);
-        assert.equal(await page.locator('#chapter').textContent(), String(episode.id));
+        assert.equal(await page.locator('#chapter').getAttribute('data-chapter'), String(episode.id));
         const evidence = lessons[episode.id];
         if (evidence) {
           const panel = page.locator('#evidence');
@@ -353,6 +379,12 @@ async function main() {
           await page.emulateMedia({reducedMotion:'no-preference'});
         }
         if (episode.id === 3) {
+          assert.match(await page.locator('#chapter-position').textContent(),/3.*24/);
+          await page.locator('#episodes-button').click();
+          const current = page.locator('#chapters [aria-current="step"]');
+          assert.equal(await current.textContent(),episode.text[languages.indexOf(locale)][0]);
+          assert.equal(await current.evaluate(button => document.activeElement === button),true);
+          await page.keyboard.press('Escape');
           const desk = page.locator('#babylon-desk');
           const choice = index => desk.locator('button').nth(index);
           const photo = desk.locator('figure');
@@ -405,9 +437,9 @@ async function main() {
           await page.click('[data-layer="temple"]');
           await page.reload();
           await page.locator('#app').waitFor();
-          assert.equal(await page.locator('#chapter').textContent(), '6');
+          assert.equal(await page.locator('#chapter').getAttribute('data-chapter'), '6');
           await page.selectOption('#lang', locale === 'he' ? 'az' : 'he');
-          assert.equal(await page.locator('#chapter').textContent(), '6');
+          assert.equal(await page.locator('#chapter').getAttribute('data-chapter'), '6');
           await page.selectOption('#lang', locale);
           const assembly = page.locator('#platform-assembly');
           const diagram = assembly.locator('canvas');
@@ -1637,7 +1669,7 @@ async function main() {
         assert.equal(await returning.evaluate(() => scrollY),0);
       }
       await enterCampaign(returning);
-      assert.equal(await returning.locator('#chapter').textContent(),'24');
+      assert.equal(await returning.locator('#chapter').getAttribute('data-chapter'),'24');
       const progressBeforeReplay = await returning.evaluate(() => JSON.parse(localStorage.getItem('wall.progress.v1')).completed);
       await returning.goto(target);
       const returnPlaza = returning.locator('#return-plaza');
@@ -1679,7 +1711,7 @@ async function main() {
       return !next.hidden && top >= 0 && bottom <= innerHeight;
     });
     await landscape.tap('#next');
-    assert.equal(await landscape.locator('#chapter').textContent(),'2');
+    assert.equal(await landscape.locator('#chapter').getAttribute('data-chapter'),'2');
     await landscape.close();
     console.log('Landscape touch reveals Continue inside the viewport: PASS');
 
@@ -1829,11 +1861,13 @@ async function main() {
     await press(1, () => document.documentElement.hasAttribute('data-controller-input'));
     assert.equal(await padPage.locator('#arrival').isVisible(),true);
     await press(0, () => !document.getElementById('campaign').hidden);
-    await press(2, () => document.activeElement === document.querySelector('#choices button'));
+    await press(2, () => document.activeElement.id === 'title' && document.getElementById('inspect-clue').textContent);
+    await padPage.locator('#choices button').first().focus();
     await press(13, () => document.activeElement.dataset.choice === '1');
     assert.equal(await padPage.evaluate(() => getComputedStyle(document.activeElement).outlineWidth), '3px');
     await press(0, () => !document.getElementById('next').hidden);
     await padPage.click('#photo-button');
+    await press(13, () => document.activeElement.matches('#photo form button'));
     await press(13, () => document.activeElement.id === 'photo-source');
     await press(13, () => document.activeElement.id === 'compare-view');
     await press(14, () => document.getElementById('compare-view').value === '2');
@@ -1922,7 +1956,7 @@ async function main() {
     assert.equal(await restore.locator('#settings').evaluate(d => d.scrollWidth > d.clientWidth),false);
     await restore.tap('#save-confirm');
     await restore.locator('#restore-notice').waitFor();
-    assert.equal(await restore.locator('#chapter').textContent(),'2');
+    assert.equal(await restore.locator('#chapter').getAttribute('data-chapter'),'2');
     assert.deepEqual(await visitorFootprint(restore),exportedFootprint);
     assert.equal(await restore.locator('html').getAttribute('dir'),'rtl');
     await restore.click('#episodes-button');
@@ -1978,7 +2012,7 @@ async function main() {
     await blocked.reload();
     await blocked.locator('#app').waitFor();
     assert.equal(await blocked.locator('html').getAttribute('lang'),'he');
-    assert.equal(await blocked.locator('#chapter').textContent(),'1');
+    assert.equal(await blocked.locator('#chapter').getAttribute('data-chapter'),'1');
     assert.equal(await blocked.locator('#world').evaluate(canvas => canvas.toDataURL()),blockedFrame);
     await blocked.tap('#transfer summary');
     assert.equal(await blocked.locator('#transfer-draft').inputValue(),'בדיקת התאוששות');
@@ -2020,7 +2054,7 @@ async function main() {
     const nextPlacement = await visitorFootprint(olderTab);
     await olderTab.reload();
     await olderTab.locator('#campaign').waitFor();
-    assert.equal(await olderTab.locator('#chapter').textContent(),'2');
+    assert.equal(await olderTab.locator('#chapter').getAttribute('data-chapter'),'2');
     assert.deepEqual(await visitorFootprint(olderTab),nextPlacement);
     await olderTab.click('#episodes-button');
     await olderTab.locator('#chapters ol li').nth(1).getByRole('button').click();
@@ -2055,7 +2089,7 @@ async function main() {
     });
     await olderTab.reload();
     await olderTab.locator('#campaign').waitFor();
-    assert.equal(await olderTab.locator('#chapter').textContent(),'2');
+    assert.equal(await olderTab.locator('#chapter').getAttribute('data-chapter'),'2');
     assert.equal(await olderTab.locator('#next').isVisible(),true);
     assert.deepEqual((await savedCampaign(olderTab)).completed,['plaza','1','2']);
     await waitingTab.bringToFront();

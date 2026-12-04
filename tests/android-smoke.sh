@@ -26,7 +26,7 @@ connection.addEventListener('open', () => connection.send(JSON.stringify({
   id:1, method:'Runtime.evaluate', params:{returnByValue:true,expression:`(() => {
     const next = document.getElementById('next');
     const {left,right,top,bottom,width,height} = next.getBoundingClientRect();
-    return {chapter:document.getElementById('chapter').textContent,
+    return {chapter:document.getElementById('chapter').dataset.chapter ?? document.getElementById('chapter').textContent,
       next:{label:next.textContent,hidden:next.hidden,display:getComputedStyle(next).display,left,right,top,bottom,width,height},
       focus:document.activeElement?.id, screen:{scrollY,innerHeight,innerWidth}};
   })()`},

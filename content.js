@@ -6,7 +6,7 @@ export const languages = ['tr', 'en', 'he', 'az'];
 export const ui = {
   tr: ['Zaman çizelgesi', 'İncele', 'Kaynak', 'Devam et', 'Kapat', 'Kaynağı aç', 'Sola yürü', 'Sağa yürü', 'Dil', 'Meydan', 'Bir daha düşün. Kaynağı açabilir veya sahneyi inceleyebilirsin.', 'Açık bölümler', 'İlk durak', 'Meydana dön', 'Kazı ve kaynak notu'],
   en: ['Timeline', 'Inspect', 'Source', 'Continue', 'Close', 'Open source', 'Walk left', 'Walk right', 'Language', 'The plaza', 'Take another look. You can inspect the scene or read the source.', 'Unlocked chapters', 'First stop', 'Return to the plaza', 'Excavation and source note'],
-  he: ['ציר הזמן', 'בדיקה', 'מקור', 'המשך', 'סגירה', 'פתיחת המקור', 'הליכה שמאלה', 'הליכה ימינה', 'שפה', 'הרחבה', 'כדאי לבדוק שוב. אפשר לבחון את הסצנה או לקרוא את המקור.', 'פרקים פתוחים', 'תחנה ראשונה', 'חזרה לרחבה', 'חפירה ומקור'],
+  he: ['ציר הזמן', 'התבוננו', 'מקור', 'המשך', 'סגירה', 'פתיחת המקור', 'הליכה שמאלה', 'הליכה ימינה', 'שפה', 'הרחבה', 'כדאי לבדוק שוב. אפשר לבחון את הסצנה או לקרוא את המקור.', 'פרקים פתוחים', 'תחנה ראשונה', 'חזרה לרחבה', 'חפירה ומקור'],
   az: ['Zaman xətti', 'Araşdır', 'Mənbə', 'Davam et', 'Bağla', 'Mənbəni aç', 'Sola get', 'Sağa get', 'Dil', 'Meydan', 'Bir də bax. Səhnəni araşdıra və ya mənbəni oxuya bilərsən.', 'Açıq bölmələr', 'İlk dayanacaq', 'Meydana qayıt', 'Qazıntı və mənbə qeydi'],
 };
 

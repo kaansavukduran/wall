@@ -56,7 +56,7 @@ async function run() {
     await page.close();
     page = await open(context,'second');
     await page.locator('#restore-notice').waitFor();
-    assert.equal(await page.locator('#chapter').textContent(),'2');
+    assert.equal(await page.locator('#chapter').getAttribute('data-chapter'),'2');
     assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
     assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)),
       [progress,firstDraft,secondDraft,'wall.appearance.v1','wall.completed.v1.2']),
