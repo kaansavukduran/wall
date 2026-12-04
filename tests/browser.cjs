@@ -1933,6 +1933,7 @@ async function main() {
     await source.tap('[data-transfer-choice="' + transferLessons[0].correct + '"]');
     await source.fill('#transfer-draft','בדיקת שמירה');
     await source.click('#next');
+    await source.locator('#scene-explore summary').tap();
     await source.locator('[data-move="-1"]').press('Enter');
     const exportedFootprint = await visitorFootprint(source);
     await source.tap('#settings-button');
@@ -1983,6 +1984,7 @@ async function main() {
     assert.match(await notice.textContent(), /Some changes could not be saved/);
     await blocked.tap('#next');
     await blocked.tap('[data-choice="' + chapters[0].correct + '"]');
+    await blocked.locator('#scene-explore summary').tap();
     await blocked.locator('[data-move="-1"]').press('Enter');
     const blockedFrame = await blocked.locator('#world').evaluate(canvas => canvas.toDataURL());
     await blocked.tap('#transfer summary');
