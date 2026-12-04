@@ -436,6 +436,7 @@ async function main() {
           const load = page.waitForResponse(response => response.url().endsWith('/elephantine-desk.js'));
           await desk.locator(':scope > summary').press('Enter');
           assert.ok((await load).ok());
+          await terms.last().waitFor();
           assert.equal(await terms.count(),3);
           assert.match(await desk.locator('.elephantine-reading').innerText(),/13495/);
           assert.equal(await image.getAttribute('src'),null);
