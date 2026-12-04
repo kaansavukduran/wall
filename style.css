@@ -253,27 +253,34 @@ html[data-reduced-motion] *{scroll-behavior:auto!important}
 .visit-choices button[aria-pressed=true]{background:var(--selected-bg);border-color:var(--accent)}
 .visit-exercise [role=status],.daily-exercise [role=status]{color:var(--accent)}
 #kingdom-map,#messianic-timeline,#mandate-timeline,#press-timeline,#contemporary-timeline,#displacement{padding:.65rem;background:var(--panel-bg)}
-#platform-assembly,#first-fruits,#quarter-map,#wall-transfer,#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk{padding:.65rem;background:var(--panel-bg)}
-:is(#platform-assembly,#first-fruits,#quarter-map,#wall-transfer,#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) summary{min-block-size:var(--hit);align-content:center;cursor:pointer;font-weight:650}
-:is(#platform-assembly,#first-fruits,#quarter-map,#wall-transfer,#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#platform-assembly,#first-fruits,#quarter-map,#wall-transfer,#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk{padding:.65rem;background:var(--panel-bg)}
+:is(#platform-assembly,#first-fruits,#quarter-map,#wall-transfer,#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) summary{min-block-size:var(--hit);align-content:center;cursor:pointer;font-weight:650}
+:is(#platform-assembly,#first-fruits,#quarter-map,#wall-transfer,#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #platform-assembly canvas{inline-size:min(100%,30rem);block-size:auto;image-rendering:pixelated}
 #first-fruits canvas{display:block;inline-size:min(100%,18rem);block-size:auto;image-rendering:pixelated}
 #first-fruits button{max-inline-size:100%;overflow-wrap:anywhere}
 #first-fruits a{display:block;margin-block-start:.65rem}
 :is(#bar-kosiba-letter,#reservoir,#arch-dating) canvas{display:block;inline-size:min(100%,16rem);block-size:auto;image-rendering:pixelated}
-:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) fieldset{min-inline-size:0;margin:.65rem 0;border:1px solid var(--edge)}
-:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) fieldset div{display:flex;flex-wrap:wrap;gap:.35rem}
-:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) button{min-block-size:max(44px,var(--hit));max-inline-size:100%;overflow-wrap:anywhere}
-:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) button[aria-pressed=true]{background:var(--selected-bg);border-color:var(--accent)}
-:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk) [role=status]:empty{margin:0}
+:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) fieldset{min-inline-size:0;margin:.65rem 0;border:1px solid var(--edge)}
+:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) fieldset div{display:flex;flex-wrap:wrap;gap:.35rem}
+:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) button{min-block-size:max(44px,var(--hit));max-inline-size:100%;overflow-wrap:anywhere}
+:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) button[aria-pressed=true]{background:var(--selected-bg);border-color:var(--accent)}
+:is(#bar-kosiba-letter,#reservoir,#arch-dating,#babylon-desk,#elephantine-desk) [role=status]:empty{margin:0}
 :is(#reservoir,#arch-dating) :is(fieldset,button){padding-inline:.4rem}
 :is(#reservoir,#arch-dating) figure{margin:.75rem 0}
 :is(#reservoir,#arch-dating) figcaption{margin-block-start:.35rem}
-:is(#arch-dating,#babylon-desk) legend{max-inline-size:100%;overflow-wrap:break-word}
-#babylon-desk :is(fieldset,button){padding-inline:.4rem}
+:is(#arch-dating,#babylon-desk,#elephantine-desk) legend{max-inline-size:100%;overflow-wrap:break-word}
+:is(#babylon-desk,#elephantine-desk) :is(fieldset,button){padding-inline:.4rem}
 #babylon-desk figure{margin:.75rem 0}
 #babylon-desk img{display:block;max-inline-size:100%;block-size:auto}
 #babylon-desk figcaption{margin-block-start:.35rem;overflow-wrap:anywhere}
+.elephantine-reading{padding:.65rem;background:var(--reading-bg)}
+.elephantine-reading p{margin-block:.35rem}
+.elephantine-reading ul{margin-block:.45rem;padding-inline-start:1.3rem}
+.elephantine-reading div{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+.elephantine-photo figure{margin:.35rem 0 .65rem}
+.elephantine-photo img{display:block;max-inline-size:100%;block-size:auto}
+.elephantine-photo figcaption{margin-block-start:.35rem;font-size:.875em;overflow-wrap:anywhere}
 #quarter-map canvas{display:block;inline-size:min(100%,16rem);block-size:auto;image-rendering:pixelated;margin-block-end:.65rem}
 #quarter-map button{max-inline-size:100%;overflow-wrap:anywhere}
 #quarter-map button[aria-pressed=true]{background:var(--selected-bg);border-color:var(--accent)}

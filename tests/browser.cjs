@@ -426,6 +426,49 @@ async function main() {
           for (const card of [2,0,1]) await page.click('[data-sequence="' + card + '"]');
           const dates = await page.locator('#sequence li').allTextContents();
           assert.deepEqual(dates.map(item => item.match(/\d+(?:\/\d+)?/)[0]), ['539','516/515','407']);
+          const desk = page.locator('#elephantine-desk');
+          const records = desk.locator('fieldset').first().locator('button');
+          const answers = desk.locator('fieldset').last().locator('button');
+          const terms = desk.locator('.elephantine-reading li');
+          const image = desk.locator('img');
+          const saved = await page.evaluate(() => localStorage.getItem('wall.progress.v1'));
+          if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+          const load = page.waitForResponse(response => response.url().endsWith('/elephantine-desk.js'));
+          await desk.locator(':scope > summary').press('Enter');
+          assert.ok((await load).ok());
+          assert.equal(await terms.count(),3);
+          assert.match(await desk.locator('.elephantine-reading').innerText(),/13495/);
+          assert.equal(await image.getAttribute('src'),null);
+          await records.last().press('Enter');
+          assert.equal(await terms.count(),2);
+          assert.match(await desk.locator('.elephantine-reading a').last().getAttribute('href'),/12281$/);
+          await answers.first().press('Enter');
+          const feedback = desk.locator('fieldset [role=status]');
+          const retry = await feedback.textContent();
+          assert.ok(retry);
+          if (width === 320) await answers.last().tap();
+          else await answers.last().press('Enter');
+          assert.notEqual(await feedback.textContent(),retry);
+          const memorandumPhoto = page.waitForResponse(response => response.url().endsWith('/elephantine-p13497.jpg'));
+          await desk.locator('.elephantine-photo summary').press('Enter');
+          assert.ok((await memorandumPhoto).ok());
+          assert.equal(await image.evaluate(el => el.decode().then(()=>el.naturalWidth)),307);
+          await records.first().press('Enter');
+          assert.equal(await image.evaluate(el => el.decode().then(()=>el.naturalWidth)),600);
+          assert.match(await desk.locator('figcaption').textContent(),/Sandra Steiß/);
+          await page.selectOption('#lang', locale === 'he' ? 'az' : 'he');
+          await records.first().waitFor();
+          assert.equal(await answers.last().getAttribute('aria-pressed'),'true');
+          assert.equal(await records.first().getAttribute('aria-pressed'),'true');
+          assert.ok(await image.isVisible());
+          await page.selectOption('#lang',locale);
+          await records.first().waitFor();
+          assert.equal(await page.evaluate(() => localStorage.getItem('wall.progress.v1')),saved);
+          if (width === 320) {
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);
+            await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+          }
+          await desk.locator(':scope > summary').press('Enter');
         }
         if (episode.id === 5) {
           await page.click('[data-night="3"]');

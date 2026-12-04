@@ -68,6 +68,21 @@ async function main() {
     assert.deepEqual(babylon.errors,[]);
     await babylon.page.close();
 
+    const elephantine = await openOffline(browser,'#chapter-4',() => {
+      localStorage.setItem('wall.progress.v1',JSON.stringify({active:'4',completed:['plaza','1','2','3']}));
+    });
+    const papyri = elephantine.page.locator('#elephantine-desk');
+    await papyri.locator(':scope > summary').tap();
+    await papyri.locator('fieldset').first().locator('button').last().tap();
+    await papyri.locator('.elephantine-photo summary').tap();
+    const papyrus = papyri.locator('img[src]');
+    await papyrus.waitFor();
+    assert.equal(await papyrus.evaluate(element => element.decode().then(()=>element.naturalWidth)),307);
+    assert.equal(await papyri.locator('.elephantine-reading li').count(),2);
+    assert.deepEqual(elephantine.requests,[]);
+    assert.deepEqual(elephantine.errors,[]);
+    await elephantine.page.close();
+
     const model = await openOffline(browser,'#chapter-6',() => {
       localStorage.setItem('wall.progress.v1',JSON.stringify({
         active:'6',completed:['plaza','1','2','3','4','5'],
