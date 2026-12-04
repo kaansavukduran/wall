@@ -62,7 +62,7 @@ export const transferLessons = [
     correct:1,
     feedback:{"tr": "Doğru: yeniden adanma anlatısı ile kandil mucizesi aynı metin veya aynı tarihli kayıt değildir.", "en": "Correct: the rededication account and the lamp miracle are not the same text or records of the same date.", "he": "נכון: סיפור החנוכה מחדש ונס הנרות אינם אותו טקסט ואינם רשומות מאותו זמן.", "az": "Doğrudur: yenidən həsr olunma rəvayəti ilə çıraq möcüzəsi eyni mətn və eyni dövrün qeydi deyil."},
     explain:{"tr": "I. Makabiler, MÖ 2. yüzyılın sonlarında yazılmış tarihsel bir anlatıdır, II. Makabiler de yeniden adanmayı anlatır. Şabat 21b, daha sonra biçimlenen rabbanî bir gelenektir.", "en": "I Maccabees is a historical narrative written in the late second century BCE, II Maccabees also recounts rededication. Shabbat 21b is a later rabbinic tradition.", "he": "מקבים א׳ הוא סיפור היסטורי שנכתב בסוף המאה השנייה לפנה״ס. מקבים ב׳ מספר גם הוא על החנוכה מחדש. שבת כ״א ע״ב היא מסורת רבנית מאוחרת יותר.", "az": "Birinci Makkabilər e.ə. II əsrin sonunda yazılmış tarixi rəvayətdir, İkinci Makkabilər də yenidən həsr olunmanı danışır. Şabbat 21b daha sonrakı ravvin ənənəsidir."},
-    sources:[{"title": "I Maccabees 4:36–59 · Sefaria", "url": "https://www.sefaria.org/I_Maccabees.4.36-59"}, {"title": "Shabbat 21b · Sefaria", "url": "https://www.sefaria.org/Shabbat.21b"}],
+    sources:[{"title": "I Maccabees 4:36–59 · Sefaria", "url": "https://www.sefaria.org/The_Book_of_Maccabees_I.4.36-59"}, {"title": "Shabbat 21b · Sefaria", "url": "https://www.sefaria.org/Shabbat.21b"}],
   },
   {
     chapter:6,

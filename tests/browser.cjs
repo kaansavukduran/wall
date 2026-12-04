@@ -454,7 +454,21 @@ async function main() {
           await desk.locator('.elephantine-photo summary').press('Enter');
           assert.ok((await memorandumPhoto).ok());
           assert.equal(await image.evaluate(el => el.decode().then(()=>el.naturalWidth)),307);
-          await records.first().press('Enter');
+          let releasePetition;
+          const petitionGate = new Promise(resolve => { releasePetition = resolve; });
+          await page.route('**/elephantine-p13495.jpg',async route => {
+            await petitionGate;
+            await route.continue();
+          },{times:1});
+          const petitionPhoto = page.waitForResponse(response => response.url().endsWith('/elephantine-p13495.jpg'));
+          try {
+            await records.first().press('Enter');
+            assert.match(await image.getAttribute('src'),/elephantine-p13495\.jpg$/);
+            assert.equal(await image.evaluate(el => el.naturalWidth),0);
+          } finally {
+            releasePetition();
+          }
+          assert.ok((await petitionPhoto).ok());
           assert.equal(await image.evaluate(el => el.decode().then(()=>el.naturalWidth)),600);
           assert.match(await desk.locator('figcaption').textContent(),/Sandra Steiß/);
           await page.selectOption('#lang', locale === 'he' ? 'az' : 'he');

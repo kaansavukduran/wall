@@ -17,7 +17,7 @@ export const secondTempleLessons = {
           'הטקסט מספר על טיהור המזבח וחנוכתו מחדש בידי יהודה ואחיו, על חגיגה בת שמונה ימים ועל ציון שנתי. נס השמן אינו מופיע בקטע הזה.',
           'Yəhuda və qardaşlarının qurbangahı təmizləyib yenidən həsr etməsini, səkkiz günlük bayramı və onun hər il qeyd olunmasını danışır. Yağ möcüzəsi bu hissədə yoxdur.'
         ],
-        url: 'https://www.sefaria.org/I_Maccabees.4.36-59'
+        url: 'https://www.sefaria.org/The_Book_of_Maccabees_I.4.36-59'
       },
       {
         title: ['II. Makabiler 10:1–8', '2 Maccabees 10:1–8', 'מקבים ב׳ י׳:א׳–ח׳', 'II Makkabilər 10:1–8'],
@@ -28,7 +28,7 @@ export const secondTempleLessons = {
           'החיבור מתאר את חנוכת המקדש והמזבח מחדש בידי אנשי יהודה המקבי ואת חגיגת שמונת הימים. זהו חיבור יווני, לא רישום מנהלי בן הזמן.',
           'Yəhuda Makkabinin tərəfdarlarının Məbədi və qurbangahı yenidən həsr etməsini, sonra səkkiz gün bayram etməsini təsvir edir. Yunanca əsər hadisə vaxtı yazılmış rəsmi qeyd deyil.'
         ],
-        url: 'https://www.sefaria.org/II_Maccabees.10.1-8'
+        url: 'https://www.sefaria.org/The_Book_of_Maccabees_II.10.1-8'
       },
       {
         title: ['Bavli, Şabat 21b', 'Babylonian Talmud, Shabbat 21b', 'תלמוד בבלי, שבת כא ע״ב', 'Babil Talmudu, Şabbat 21b'],

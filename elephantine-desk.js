@@ -97,7 +97,6 @@ export function mountElephantineDesk(panel, locale, view) {
   const [museum, edition] = links.children;
   const [question, answers, feedback] = exercise.children;
   const [photoLabel, figure] = photograph.children;
-  const [image] = figure.children;
 
   documentPrompt.textContent = lesson.documents;
   question.textContent = lesson.question;
@@ -108,10 +107,14 @@ export function mountElephantineDesk(panel, locale, view) {
     if (!photograph.open) return;
     const selected = view.selected;
     const {width, height, image:source} = elephantineRecords[selected];
-    if (image.src === source.href) return;
+    const currentImage = figure.firstElementChild;
+    if (currentImage.src === source.href) return;
+    const image = document.createElement('img');
+    image.decoding = 'async';
     image.width = width;
     image.height = height;
     image.alt = lesson.alt[selected];
+    currentImage.replaceWith(image);
     image.src = source.href;
   }
 
