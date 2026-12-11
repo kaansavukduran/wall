@@ -378,6 +378,39 @@ async function main() {
           assert.equal(await ritualFrame(),shoulder);
           await ritual.locator('summary').press('Enter');
           await page.emulateMedia({reducedMotion:'no-preference'});
+          const workshop = page.locator('#pesher-workshop');
+          const read = workshop.locator('.archive-record');
+          const parts = workshop.locator('.archive-picker button');
+          const types = workshop.locator('fieldset button');
+          const saved = await page.evaluate(() => localStorage.getItem('wall.progress.v1'));
+          if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+          const load = page.waitForResponse(response => response.url().endsWith('/pesher-workshop.js'));
+          await workshop.locator(':scope > summary').press('Enter');
+          assert.ok((await load).ok());
+          await parts.first().waitFor();
+          assert.equal(await read.locator('[lang=he]').textContent(),'כתוב חזון');
+          await types.last().press('Enter');
+          assert.ok(await read.locator('a').isHidden());
+          await types.first().press('Enter');
+          assert.equal(await read.locator('a').getAttribute('href'),'https://www.sefaria.org/Habakkuk.2.2');
+          if (width === 320) await parts.last().tap();
+          else await parts.last().press('Enter');
+          assert.ok(await read.locator('[lang=he]').isHidden());
+          await types.last().press('Enter');
+          assert.equal(await read.locator('a').getAttribute('href'),'https://www.posenlibrary.com/entry/pesher-habakkuk');
+          await page.selectOption('#lang',locale === 'he' ? 'az' : 'he');
+          await parts.last().waitFor();
+          assert.equal(await parts.last().getAttribute('aria-pressed'),'true');
+          assert.equal(await types.last().getAttribute('aria-pressed'),'true');
+          await parts.first().press('Enter');
+          assert.equal(await types.first().getAttribute('aria-pressed'),'true');
+          await page.selectOption('#lang',locale);
+          assert.equal(await page.evaluate(() => localStorage.getItem('wall.progress.v1')),saved);
+          if (width === 320) {
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);
+            await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+          }
+          await workshop.locator(':scope > summary').press('Enter');
         }
         if (episode.id === 3) {
           assert.match(await page.locator('#chapter-position').textContent(),/3.*24/);

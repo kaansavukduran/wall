@@ -132,6 +132,14 @@ async function main() {
     const shoulder = await basket.evaluate(el => el.toDataURL());
     await firstFruits.getByRole('button').tap();
     assert.notEqual(await basket.evaluate(el => el.toDataURL()),shoulder);
+    const scroll = ritual.page.locator('#pesher-workshop');
+    await scroll.locator(':scope > summary').tap();
+    const kinds = scroll.locator('fieldset button');
+    await kinds.first().tap();
+    await scroll.locator('.archive-picker button').last().tap();
+    await kinds.last().tap();
+    assert.match(await scroll.locator('fieldset [role=status]').textContent(),/Haqq Müəllimi/);
+    assert.match(await scroll.locator('.archive-record a').getAttribute('href'),/posenlibrary/);
     assert.deepEqual(ritual.requests,[]);
     assert.deepEqual(ritual.errors,[]);
     await ritual.page.close();

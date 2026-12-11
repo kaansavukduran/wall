@@ -15,6 +15,7 @@ import { reservoirSources } from '../reservoir.js';
 import { archSources } from '../arch-dating.js';
 import { babylonSources } from '../babylon-desk.js';
 import { elephantineRecords } from '../elephantine-desk.js';
+import { pesherLabels, pesherSources } from '../pesher-workshop.js';
 import { heliodorosReadings, heliodorosSources, royalLetters } from '../heliodoros-desk.js';
 import { calendarEvents, shabbatStudy } from '../calendar-lessons.js';
 import { belongsTo, parseCatalogue } from '../catalogue.js';
@@ -219,8 +220,18 @@ test('the Heliodoros exercise follows the three recipients and indexes both dist
   for (const url of heliodorosSources) assert.ok(entries.some(entry => entry.url === url && belongsTo(entry,5)),url);
 });
 
+test('the Qumran workshop links a biblical passage and a separate copy of its interpretation', () => {
+  assert.equal(pesherLabels.length,languages.length);
+  for (const copy of pesherLabels) {
+    for (const pair of [copy.tabs,copy.texts,copy.types,copy.sources,copy.feedback]) {
+      assert.equal(new Set(pair).size,2);
+    }
+  }
+  for (const url of pesherSources) assert.ok(entries.some(entry => entry.url === url && belongsTo(entry,7)),url);
+});
+
 test('catalogue maps ranges and the prologue without conflating them', () => {
-  assert.equal(entries.length, 475);
+  assert.equal(entries.length, 477);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
   assert.ok(entries.some(entry => entry.url === photo.url && belongsTo(entry, 0) && belongsTo(entry, 23)));
   assert.ok(entries.some(entry => entry.url === photo.historyUrl && belongsTo(entry, 23)));

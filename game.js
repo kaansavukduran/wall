@@ -129,6 +129,12 @@ const heliodorosDeskLabels = {
   he:['העבירו את האיגרות מכתובת הליודורוס','האיגרות נטענות…','האיגרות לא נפתחו. סגרו ופתחו שוב.'],
   az:['Heliodoros kitabəsindəki məktubları ötür','Məktublar açılır…','Məktublar açılmadı. Bağla və yenidən aç.'],
 };
+const pesherLabels = {
+  tr:['Habakkuk’tan Kumran yorumuna','Parçalar yükleniyor…','Parçalar açılamadı. Kapatıp yeniden aç.'],
+  en:['From Habakkuk to the Qumran commentary','Loading the passages…','The passages could not open. Close and reopen to try again.'],
+  he:['מחבקוק אל פירוש קומראן','הקטעים נטענים…','הקטעים לא נפתחו. סגרו ופתחו שוב.'],
+  az:['Habakkukdan Qumran şərhinə','Parçalar yüklənir…','Parçalar açılmadı. Bağla və yenidən aç.'],
+};
 const firstFruitsLabels = {
   tr:['İlk ürün sepeti','Sahne yükleniyor…','Sahne açılamadı. Yeniden açmayı dene.'],
   en:['The first-fruits basket','Loading the scene…','The scene could not open. Try opening it again.'],
@@ -308,6 +314,7 @@ export async function start(initialLanguage) {
   const elephantineDesk = find('elephantine-desk');
   const heliodorosDesk = find('heliodoros-desk');
   const firstFruits = find('first-fruits');
+  const pesherWorkshop = find('pesher-workshop');
   const barKosibaLetter = find('bar-kosiba-letter');
   const quarterMap = find('quarter-map');
   const reservoir = find('reservoir');
@@ -340,6 +347,7 @@ export async function start(initialLanguage) {
   const babylonDeskView = {selected:null};
   const elephantineDeskView = {selected:0,answer:null,photoOpen:false};
   const heliodorosDeskView = {delivered:0,retry:false,answers:[null,null]};
+  const pesherView = {selected:0,answers:[null,null]};
   const wallTransferView = {};
   const messianicView = {};
   const mandateView = {};
@@ -521,6 +529,9 @@ export async function start(initialLanguage) {
   const refreshHeliodorosDesk = connectDisclosure('heliodoros-desk', heliodorosDeskLabels, () =>
     import('./heliodoros-desk.js').then(({mountHeliodorosDesk}) =>
       (panel, current, index) => mountHeliodorosDesk(panel,index,heliodorosDeskView)));
+  const refreshPesher = connectDisclosure('pesher-workshop', pesherLabels, () =>
+    import('./pesher-workshop.js').then(({mountPesherWorkshop}) =>
+      (panel, current, index) => mountPesherWorkshop(panel,index,pesherView)));
   const refreshFirstFruits = connectDisclosure('first-fruits', firstFruitsLabels, () =>
     import('./first-fruits.js').then(({mountFirstFruits}) =>
       (panel, current, index) => mountFirstFruits(panel,index,firstFruitsView,appearance.reducedMotion)));
@@ -714,6 +725,8 @@ export async function start(initialLanguage) {
     heliodorosDesk.hidden = episode.id !== 5;
     if (!heliodorosDesk.hidden) refreshHeliodorosDesk();
     firstFruits.hidden = episode.id !== 7;
+    pesherWorkshop.hidden = episode.id !== 7;
+    if (!pesherWorkshop.hidden) refreshPesher();
     if (!firstFruits.hidden) refreshFirstFruits();
     barKosibaLetter.hidden = episode.id !== 10;
     if (!barKosibaLetter.hidden) refreshBarKosibaLetter();
