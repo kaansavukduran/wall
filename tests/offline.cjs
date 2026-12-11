@@ -83,6 +83,20 @@ async function main() {
     assert.deepEqual(elephantine.errors,[]);
     await elephantine.page.close();
 
+    const hellenistic = await openOffline(browser,'#chapter-5',() => {
+      localStorage.setItem('wall.progress.v1',JSON.stringify({active:'5',completed:['plaza','1','2','3','4']}));
+    });
+    const letters = hellenistic.page.locator('#heliodoros-desk');
+    await letters.locator(':scope > summary').tap();
+    const recipients = letters.locator('.letter-delivery div button');
+    for (let index=0;index<3;index++) await recipients.nth(index).tap();
+    assert.equal(await letters.locator('.letter-route li').count(),4);
+    await letters.locator('.letter-evidence fieldset').last().locator('button').last().tap();
+    assert.match(await letters.locator('.letter-evidence [role=status]').last().textContent(),/II Makkabilər/);
+    assert.deepEqual(hellenistic.requests,[]);
+    assert.deepEqual(hellenistic.errors,[]);
+    await hellenistic.page.close();
+
     const model = await openOffline(browser,'#chapter-6',() => {
       localStorage.setItem('wall.progress.v1',JSON.stringify({
         active:'6',completed:['plaza','1','2','3','4','5'],

@@ -491,6 +491,47 @@ async function main() {
           assert.equal(counts.length, 2);
           assert.match(counts[0], / · 3 /);
           assert.match(counts[1], / · 6 /);
+          const desk = page.locator('#heliodoros-desk');
+          const route = desk.locator('.letter-delivery');
+          const recipients = route.locator('div button');
+          const trail = desk.locator('.letter-route li');
+          const evidence = desk.locator('.letter-evidence');
+          const saved = await page.evaluate(() => localStorage.getItem('wall.progress.v1'));
+          if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+          const load = page.waitForResponse(response => response.url().endsWith('/heliodoros-desk.js'));
+          await desk.locator(':scope > summary').press('Enter');
+          assert.ok((await load).ok());
+          await recipients.first().waitFor();
+          assert.equal(await trail.count(),1);
+          await recipients.nth(1).press('Enter');
+          assert.equal(await trail.count(),1);
+          assert.ok(await route.locator('[role=status]').textContent());
+          for (const index of [0,1,2]) {
+            if (width === 320 && index === 1) await recipients.nth(index).tap();
+            else await recipients.nth(index).press('Enter');
+            assert.equal(await trail.count(),index+2);
+          }
+          assert.equal(await route.locator('button').last().evaluate(el => el === document.activeElement),true);
+          const claims = evidence.locator('fieldset');
+          await claims.first().locator('button').first().press('Enter');
+          await claims.last().locator('button').last().press('Enter');
+          assert.match(await evidence.locator('a').first().getAttribute('href'),/s57_1838\.html$/);
+          assert.match(await evidence.locator('a').last().getAttribute('href'),/The_Book_of_Maccabees_II\.3\.1-40$/);
+          await page.selectOption('#lang',locale === 'he' ? 'az' : 'he');
+          await claims.last().locator('[aria-pressed=true]').waitFor();
+          assert.equal(await trail.count(),4);
+          assert.equal(await claims.first().locator('button').first().getAttribute('aria-pressed'),'true');
+          assert.equal(await claims.last().locator('button').last().getAttribute('aria-pressed'),'true');
+          await page.selectOption('#lang',locale);
+          await route.locator('button').last().press('Enter');
+          await recipients.first().waitFor();
+          assert.equal(await trail.count(),1);
+          assert.equal(await page.evaluate(() => localStorage.getItem('wall.progress.v1')),saved);
+          if (width === 320) {
+            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);
+            await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+          }
+          await desk.locator(':scope > summary').press('Enter');
         }
         if (episode.id === 6) {
           await page.click('[data-layer="temple"]');

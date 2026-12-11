@@ -15,6 +15,7 @@ import { reservoirSources } from '../reservoir.js';
 import { archSources } from '../arch-dating.js';
 import { babylonSources } from '../babylon-desk.js';
 import { elephantineRecords } from '../elephantine-desk.js';
+import { heliodorosReadings, heliodorosSources, royalLetters } from '../heliodoros-desk.js';
 import { calendarEvents, shabbatStudy } from '../calendar-lessons.js';
 import { belongsTo, parseCatalogue } from '../catalogue.js';
 import { chapters, languages, plaza, ui } from '../content.js';
@@ -205,8 +206,21 @@ test('Elephantine links both original records and preserves their separate lists
   }
 });
 
+test('the Heliodoros exercise follows the three recipients and indexes both distinct records', () => {
+  assert.deepEqual(royalLetters.map(({from,to,section}) => [from,to,section]),[[0,1,'C–E'],[1,2,'B'],[2,3,'A']]);
+  assert.equal(heliodorosReadings.length,languages.length);
+  for (const reading of heliodorosReadings) {
+    assert.equal(new Set(reading.people).size,4);
+    assert.equal(reading.letters.length,royalLetters.length);
+    for (const values of [reading.evidence,reading.choices,reading.summaries,reading.claims,reading.answers]) {
+      assert.equal(new Set(values).size,heliodorosSources.length);
+    }
+  }
+  for (const url of heliodorosSources) assert.ok(entries.some(entry => entry.url === url && belongsTo(entry,5)),url);
+});
+
 test('catalogue maps ranges and the prologue without conflating them', () => {
-  assert.equal(entries.length, 473);
+  assert.equal(entries.length, 475);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
   assert.ok(entries.some(entry => entry.url === photo.url && belongsTo(entry, 0) && belongsTo(entry, 23)));
   assert.ok(entries.some(entry => entry.url === photo.historyUrl && belongsTo(entry, 23)));
