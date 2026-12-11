@@ -4,12 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#181715">
 <title>WALL</title>
-<link rel="stylesheet" href="./runtime-0.8.55-59bd1230862f/style.css">
+<link rel="stylesheet" href="./runtime-0.8.56-00addf16beaa/style.css">
 <body>
 <section id="boot" aria-label="Fragaria Interactive">
   <div class="boot-shell">
     <div class="boot-brand">
-      <img src="./runtime-0.8.55-59bd1230862f/assets/fragaria-strawberry.png" alt="" width="185" height="260">
+      <img src="./runtime-0.8.56-00addf16beaa/assets/fragaria-strawberry.png" alt="" width="185" height="260">
       <h1>Fragaria<br>Interactive</h1>
     </div>
     <div class="boot-load">
@@ -19,7 +19,7 @@
       <button id="retry" hidden>Yeniden dene</button>
     </div>
   </div>
-  <small dir="ltr">v0.8.55</small>
+  <small dir="ltr">v0.8.56</small>
 </section>
 <div id="app" hidden>
   <header class="top">
@@ -72,6 +72,7 @@
       <details id="elephantine-desk" class="archive-desk" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="heliodoros-desk" class="archive-desk" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="first-fruits" hidden><summary></summary><p role="status" hidden></p><div></div></details>
+      <details id="pesher-workshop" class="archive-desk" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="bar-kosiba-letter" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="wall-transfer" hidden><summary></summary><p role="status" hidden></p><div></div></details>
       <details id="quarter-map" hidden><summary></summary><p role="status" hidden></p><div></div></details>
@@ -159,7 +160,7 @@
     </section>
     </div>
   </main>
-  <footer><span>Fragaria Interactive</span><a id="download" href="https://github.com/kaansavukduran/wall/releases" target="_blank" rel="noopener noreferrer"></a><span dir="ltr">v0.8.55</span></footer>
+  <footer><span>Fragaria Interactive</span><a id="download" href="https://github.com/kaansavukduran/wall/releases" target="_blank" rel="noopener noreferrer"></a><span dir="ltr">v0.8.56</span></footer>
 </div>
 <dialog id="reader" aria-labelledby="reader-title"><h2 id="reader-title"></h2><p></p><a target="_blank" rel="noopener noreferrer"></a><details id="catalogue"><summary></summary><p role="status"></p><ul></ul></details><form method="dialog"><button></button></form></dialog>
 <dialog id="chapters" aria-labelledby="chapters-title"><h2 id="chapters-title"></h2><ol></ol><form method="dialog"><button></button></form></dialog>
@@ -202,7 +203,7 @@
   <p id="photo-task"></p>
   <div class="photo-layout">
     <figure>
-      <img loading="lazy" src="./runtime-0.8.55-59bd1230862f/assets/matpc-14762.jpg" width="433" height="640" alt="">
+      <img loading="lazy" src="./runtime-0.8.56-00addf16beaa/assets/matpc-14762.jpg" width="433" height="640" alt="">
       <figcaption></figcaption>
       <a id="photo-source" target="_blank" rel="noopener noreferrer"></a>
     </figure>
@@ -579,6 +580,21 @@
   </section>
 </template>
 
+<template id="pesher-workshop-template">
+  <p class="chapter"></p>
+  <p></p>
+  <div class="archive-picker"><button type="button"></button><button type="button"></button></div>
+  <div class="archive-record">
+    <p lang="he" dir="rtl">כתוב חזון</p>
+    <p></p>
+    <a target="_blank" rel="noopener noreferrer" hidden></a>
+  </div>
+  <fieldset>
+    <legend></legend><div><button type="button"></button><button type="button"></button></div><p role="status"></p>
+  </fieldset>
+  <p role="status"></p>
+</template>
+
 <template id="bar-kosiba-letter-template">
   <p></p><p></p>
   <canvas width="288" height="132" aria-hidden="true" hidden></canvas>
@@ -730,6 +746,6 @@
     </section>
   </article>
 </template>
-<script type="module" src="./runtime-0.8.55-59bd1230862f/start.js"></script>
+<script type="module" src="./runtime-0.8.56-00addf16beaa/start.js"></script>
 </body>
 </html>
